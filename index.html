@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="DigiCraft Digital Studio — Design. Develop. Grow. | +91 9258890551" />
+  <meta name="description" content="TTF — The Tea Factory, 1791 Civil Lines Roorkee (Near IIT Gate). Explore our full menu of Kulhad Chai, Shakes, Tandoori Sandwiches, Maggi, Pizza, Chaat & Mocktails." />
+  <title>TTF — The Tea Factory | Roorkee Café Menu</title>
+
+  <!-- OneSignal Web Push Notifications SDK v16 -->
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+  <script>
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    OneSignalDeferred.push(async function(OneSignal) {
+      try {
+        await OneSignal.init({
+          appId: "79c108ec-893a-45ed-9e38-5bf5f272d029",
+          allowLocalhostAsSecureOrigin: true,
+          notifyButton: { enable: false }
+        });
+
+        // Hide customer opt-in pill if user is already subscribed
+        if (OneSignal.User && OneSignal.User.PushSubscription && OneSignal.User.PushSubscription.optedIn) {
+          const optInBanner = document.getElementById("push-optin-card");
+          if (optInBanner) optInBanner.classList.add("hidden");
+        } else {
+          // Automatically trigger OneSignal slidedown prompt after 4s for unsubscribed visitors
+          setTimeout(() => {
+            try {
+              if (OneSignal.Slidedown && typeof OneSignal.Slidedown.promptPush === "function") {
+                OneSignal.Slidedown.promptPush();
+              }
+            } catch (promptErr) {
+              // Safely ignore if blocked by browser policy
+            }
+          }, 4000);
+        }
+
+        // Listen for subscription changes to hide the opt-in card automatically
+        if (OneSignal.User && OneSignal.User.PushSubscription) {
+          OneSignal.User.PushSubscription.addEventListener("change", (event) => {
+            if (event && event.current && event.current.optedIn) {
+              const optInBanner = document.getElementById("push-optin-card");
+              if (optInBanner) optInBanner.classList.add("hidden");
+            }
+          });
+        }
+      } catch (err) {
+        console.warn("OneSignal initialization skipped:", err);
+      }
+    });
+  </script>
+
+  <!-- Google Fonts: Inter, Plus Jakarta Sans & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            wood: {
+              950: '#140d09',
+              900: '#1e140e',
+              850: '#241811',
+              800: '#2b1d14',
+              700: '#3c291d',
+              600: '#4e3626',
+            },
+            amberbrand: {
+              300: '#fde047',
+              400: '#facc15',
+              500: '#f4c430',
+              600: '#eab308',
+              700: '#ca8a04',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Rich roasted wood grain backdrop */
+    .wood-texture {
+      background-color: #1e140e;
+      background-image:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.013) 0px,
+          rgba(255, 255, 255, 0.013) 1px,
+          transparent 1px,
+          transparent 14px
+        ),
+        radial-gradient(circle at 18% 8%, rgba(244, 196, 48, 0.07), transparent 42%),
+        radial-gradient(circle at 85% 65%, rgba(234, 179, 8, 0.05), transparent 50%);
+    }
+
+    /* Hide scrollbar on horizontal category filter pills */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Gentle chimney steam animation on logo */
+    @keyframes floatSteam {
+      0%, 100% { transform: translateY(0px) scale(1); opacity: 0.9; }
+      50% { transform: translateY(-4px) scale(1.04); opacity: 1; }
+    }
+    .steam-puff {
+      animation: floatSteam 3.2s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="wood-texture text-amber-50 font-sans antialiased selection:bg-amberbrand-500 selection:text-wood-950 overflow-x-hidden">
+
+  <!-- REUSABLE INLINE SVG BRAND LOGOS -->
+  <svg class="hidden" aria-hidden="true">
+    <defs>
+      <!-- Custom TTF Golden-Yellow Circular Badge with Tea-Cup Splash Ring & Factory Chimney 't' -->
+      <g id="ttf-logo-mark">
+        <circle cx="150" cy="150" r="144" fill="#f4c430" stroke="#2a1c13" stroke-width="4" />
+        <path d="M150,24 C166,24 173,16 177,26 C181,35 198,32 214,42 C228,51 232,46 237,54 C241,61 255,70 264,86 C272,101 278,104 275,112 C272,120 282,135 280,152 C278,169 287,172 281,179 C275,186 271,203 261,218 C251,232 256,238 248,243 C240,248 228,261 211,269 C194,277 192,284 184,280 C176,276 161,283 145,281 C129,279 124,287 118,280 C112,273 95,270 79,260 C63,250 57,255 53,247 C49,239 36,227 28,210 C20,193 13,191 18,183 C23,175 17,158 20,141 C23,124 15,119 22,113 C29,107 34,90 45,75 C56,60 52,53 60,49 C68,45 81,33 98,26 C115,19 118,12 125,17 C132,22 140,24 150,24 Z" fill="none" stroke="#2a1c13" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+        <!-- Splash droplets -->
+        <path d="M144,12 C148,5 155,7 152,16 C150,21 141,18 144,12 Z" fill="#2a1c13" />
+        <path d="M161,14 C166,8 172,12 167,19 C164,23 158,19 161,14 Z" fill="#2a1c13" />
+        <path d="M276,126 C284,124 286,131 278,134 Z" fill="#2a1c13" />
+        <path d="M267,225 C274,231 268,237 262,231 Z" fill="#2a1c13" />
+        <path d="M98,274 C96,284 103,286 105,276 Z" fill="#2a1c13" />
+        <path d="M40,223 C31,227 34,234 43,229 Z" fill="#2a1c13" />
+        <path d="M21,158 C12,159 13,166 22,164 Z" fill="#2a1c13" />
+        <circle cx="133" cy="88" r="4.5" fill="#2a1c13" />
+        <circle cx="147" cy="79" r="3.5" fill="#2a1c13" />
+        <circle cx="187" cy="107" r="4" fill="#2a1c13" />
+        <circle cx="135" cy="116" r="3" fill="#2a1c13" />
+
+        <!-- Steaming puffs rising from chimney -->
+        <g class="steam-puff">
+          <path d="M142,118 C136,114 138,104 146,102 C145,93 156,87 164,92 C170,83 185,85 188,96 C194,102 190,113 181,114 C177,120 166,121 161,117 C155,123 145,122 142,118 Z" fill="#5c281c" stroke="#2a1c13" stroke-width="2.5" />
+          <path d="M148,113 C145,109 149,103 155,103 C157,96 167,94 172,99 C177,97 183,103 179,108 C174,113 165,112 161,110 C157,115 150,115 148,113 Z" fill="#853a28" opacity="0.75" />
+        </g>
+
+        <!-- Left 't' -->
+        <path d="M97,124 L97,142 L117,138 L115,146 L97,151 L97,188 C97,196 101,199 107,196 L112,193 L114,199 C104,209 86,211 86,193 L86,154 L76,157 L78,149 L86,146 L86,133 Z" fill="#2a1c13" />
+
+        <!-- Middle factory chimney 't' -->
+        <g>
+          <polygon points="138,128 150,123 150,144 138,144" fill="#2a1c13" />
+          <rect x="132" y="146" width="26" height="4" rx="1" fill="#2a1c13" />
+          <rect x="132" y="152" width="26" height="3.5" rx="1" fill="#2a1c13" />
+          <path d="M137,158 L150,158 L150,194 C150,200 155,202 166,200 L165,209 C145,212 137,206 137,192 Z" fill="#2a1c13" />
+        </g>
+
+        <!-- Right 'f' -->
+        <path d="M189,208 C184,208 180,204 174,196 L178,192 C182,196 186,197 186,190 L186,156 L168,159 L170,151 L186,148 L186,141 C186,125 202,119 211,126 C214,128 213,134 209,135 C205,135 203,131 199,132 C196,133 196,137 196,142 L196,147 L218,144 L215,152 L196,155 L196,196 C196,204 193,208 189,208 Z" fill="#2a1c13" />
+
+        <!-- Banner: "The Tea Factory" -->
+        <rect x="70" y="216" width="160" height="24" rx="3" fill="#2a1c13" />
+        <line x1="112" y1="216" x2="112" y2="240" stroke="#f4c430" stroke-width="1.5" />
+        <line x1="154" y1="216" x2="154" y2="240" stroke="#f4c430" stroke-width="1.5" />
+        <text x="150" y="233" text-anchor="middle" fill="#fef08a" font-family="Inter, sans-serif" font-weight="800" font-style="italic" font-size="14.5" letter-spacing="0.4">The Tea Factory</text>
+      </g>
+
+      <!-- Executive Geometric 'DC' Monogram for DigiCraft Studio Footer Pill -->
+      <g id="digicraft-logo-mark">
+        <rect x="3" y="3" width="94" height="94" rx="22" fill="#090d16" stroke="#facc15" stroke-width="3.5" />
+        <path d="M25 28 H44 C57 28 64 36 64 50 C64 64 57 72 44 72 H25 Z" fill="none" stroke="#f8fafc" stroke-width="5.5" stroke-linejoin="round" />
+        <path d="M76 35 C71 30 63 29 56 32 M76 65 C71 70 63 71 56 68" fill="none" stroke="#38bdf8" stroke-width="5.5" stroke-linecap="round" />
+        <circle cx="44" cy="50" r="4.5" fill="#facc15" />
+      </g>
+    </defs>
+  </svg>
+
+  <!-- CLEAN CUSTOMER-ONLY STICKY HEADER (ZERO ADMIN PANELS OR DEVELOPER BARS) -->
+  <header class="sticky top-0 z-40 bg-wood-950/95 backdrop-blur-md border-b border-amberbrand-500/25 shadow-lg">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3">
+      <!-- Brand Logo & Title -->
+      <a href="#menu" class="flex items-center gap-2.5 sm:gap-3 group focus:outline-none shrink-0">
+        <svg viewBox="0 0 300 300" class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 drop-shadow-md transition-transform duration-300 group-hover:scale-105">
+          <use href="#ttf-logo-mark"></use>
+        </svg>
+        <div>
+          <span class="block text-base sm:text-lg font-extrabold tracking-tight text-amberbrand-400 leading-none">TTF</span>
+          <span class="block text-xs sm:text-sm font-bold text-amber-100/90 tracking-wide mt-0.5">The Tea Factory</span>
+        </div>
+      </a>
+
+      <!-- Customer Navigation Links -->
+      <nav class="hidden md:flex items-center gap-6 text-xs sm:text-sm font-semibold text-amber-100/85">
+        <a href="#menu" class="hover:text-amberbrand-400 transition-colors">Menu</a>
+        <a href="#must-try" class="hover:text-amberbrand-400 transition-colors">Must Try</a>
+        <a href="#visit" class="hover:text-amberbrand-400 transition-colors">Location &amp; Instagram</a>
+      </nav>
+
+      <!-- Customer Call & Order Tray Actions -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <a href="tel:+919193489399" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-wood-800 hover:bg-wood-700 border border-amberbrand-500/30 text-amberbrand-300 font-bold text-xs sm:text-sm transition-colors">
+          <svg class="w-3.5 h-3.5 text-amberbrand-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+          </svg>
+          <span>91934-89399</span>
+        </a>
+
+        <button id="open-tray-btn-header" type="button" class="relative inline-flex items-center gap-1.5 sm:gap-2 px-3.5 py-2 rounded-xl bg-amberbrand-500 hover:bg-amberbrand-400 text-wood-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-amberbrand-500/20 transition-all active:scale-95">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span>My Tray</span>
+          <span id="header-tray-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-wood-950 text-amberbrand-400 text-xs font-extrabold">0</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="md:hidden p-2 rounded-xl bg-wood-800 border border-amberbrand-500/25 text-amberbrand-400 hover:bg-wood-700">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Links -->
+    <div id="mobile-nav-panel" class="hidden md:hidden bg-wood-900 border-t border-amberbrand-500/20 px-4 py-2.5">
+      <div class="grid grid-cols-3 gap-2">
+        <a href="#menu" class="mobile-nav-link text-center px-3 py-2 rounded-xl bg-wood-800 text-amber-100 hover:text-amberbrand-400 text-xs font-bold">Menu</a>
+        <a href="#must-try" class="mobile-nav-link text-center px-3 py-2 rounded-xl bg-wood-800 text-amber-100 hover:text-amberbrand-400 text-xs font-bold">Must Try</a>
+        <a href="#visit" class="mobile-nav-link text-center px-3 py-2 rounded-xl bg-wood-800 text-amber-100 hover:text-amberbrand-400 text-xs font-bold">Location</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- COMPLETE MENU IMMEDIATELY ON THE FRONT SCREEN -->
+  <main id="menu" class="pt-4 pb-16 sm:pt-6 sm:pb-20">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
+
+      <!-- Top Control Bar: Heading, 15-20 Mins Preparation Note, Must-Try Chips, Instant Search & Category Filter Pills -->
+      <div id="must-try" class="rounded-2xl sm:rounded-3xl bg-wood-900/95 border border-amberbrand-500/30 p-4 sm:p-5 mb-6 shadow-xl space-y-4">
+        
+        <!-- Row 1: Café Menu Heading & Preparation Notice -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+          <div>
+            <h1 class="text-xl sm:text-2xl font-serif font-bold text-white tracking-tight">
+              TTF Café Menu <span class="text-amberbrand-400 text-xs sm:text-sm font-sans font-bold ml-1.5">• Civil Lines, Roorkee</span>
+            </h1>
+          </div>
+
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-wood-950 border border-amberbrand-500/35 text-xs sm:text-sm text-amber-100/95">
+            <svg class="w-4 h-4 text-amberbrand-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>Preparation time: <strong class="text-amberbrand-400">15–20 mins</strong> — because good things take time</span>
+          </div>
+        </div>
+
+        <!-- Row 2: Must-Try Featured Quick-Add Strip + Live Instant Search -->
+        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3 pt-2.5 border-t border-amberbrand-500/15">
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-amberbrand-400 shrink-0">★ Must Try:</span>
+
+            <button type="button" onclick="addToCart('Tandoori Paneer Sandwich', 100, 'SANDWICH')" class="group shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-wood-800 hover:bg-amberbrand-500 text-amber-50 hover:text-wood-950 border border-amberbrand-500/35 text-xs font-bold transition-all active:scale-95">
+              <span>Tandoori Paneer Sandwich</span>
+              <span class="text-amberbrand-400 group-hover:text-wood-950 font-extrabold">₹100</span>
+              <span class="px-1.5 rounded-full bg-amberbrand-500/20 group-hover:bg-wood-950/20 text-[10px]">+</span>
+            </button>
+
+            <button type="button" onclick="addToCart('TTF Masala Lemon Tea', 30, 'CHAI')" class="group shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-wood-800 hover:bg-amberbrand-500 text-amber-50 hover:text-wood-950 border border-amberbrand-500/35 text-xs font-bold transition-all active:scale-95">
+              <span>Lemon Masala Tea</span>
+              <span class="text-amberbrand-400 group-hover:text-wood-950 font-extrabold">₹30</span>
+              <span class="px-1.5 rounded-full bg-amberbrand-500/20 group-hover:bg-wood-950/20 text-[10px]">+</span>
+            </button>
+
+            <button type="button" onclick="addToCart('Peach', 80, 'ICE TEA')" class="group shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-wood-800 hover:bg-amberbrand-500 text-amber-50 hover:text-wood-950 border border-amberbrand-500/35 text-xs font-bold transition-all active:scale-95">
+              <span>Peach Ice Tea</span>
+              <span class="text-amberbrand-400 group-hover:text-wood-950 font-extrabold">₹80</span>
+              <span class="px-1.5 rounded-full bg-amberbrand-500/20 group-hover:bg-wood-950/20 text-[10px]">+</span>
+            </button>
+
+            <button type="button" onclick="addToCart('Aam Panna', 80, 'MOCKTAIL')" class="group shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-wood-800 hover:bg-amberbrand-500 text-amber-50 hover:text-wood-950 border border-amberbrand-500/35 text-xs font-bold transition-all active:scale-95">
+              <span>Aam Panna</span>
+              <span class="text-amberbrand-400 group-hover:text-wood-950 font-extrabold">₹80</span>
+              <span class="px-1.5 rounded-full bg-amberbrand-500/20 group-hover:bg-wood-950/20 text-[10px]">+</span>
+            </button>
+          </div>
+
+          <!-- Instant Search Input -->
+          <div class="relative w-full xl:w-80 shrink-0">
+            <svg class="w-4 h-4 text-amberbrand-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+            </svg>
+            <input id="menu-search" type="text" placeholder="Search chai, maggi, shake, pizza, chaat..." class="w-full pl-10 pr-9 py-2 rounded-xl bg-wood-950 border border-amberbrand-500/35 text-xs sm:text-sm text-white placeholder-amber-100/45 focus:outline-none focus:border-amberbrand-400 transition-colors" />
+            <button id="clear-search-btn" type="button" aria-label="Clear Search" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-amber-200/60 hover:text-amberbrand-400 text-xs font-bold">✕</button>
+          </div>
+        </div>
+
+        <!-- Row 3: Horizontal Scrollable Category Filter Pills (All 17 Categories) -->
+        <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-2.5 border-t border-amberbrand-500/15">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- ALL 17 MENU CATEGORIES & ITEMS WITH DISH PICTURES & EXACT PRICES -->
+      <div id="menu-container" class="space-y-8">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="no-results-box" class="hidden text-center py-14 px-4 rounded-2xl bg-wood-800/70 border border-amberbrand-500/25">
+        <p class="text-lg font-bold text-amberbrand-400">No matching dishes found</p>
+        <p class="text-sm text-amber-100/75 mt-1">Try searching another keyword or reset your category filter.</p>
+        <button id="reset-filters-btn" type="button" class="mt-4 px-5 py-2.5 rounded-xl bg-amberbrand-500 text-wood-950 font-bold text-sm hover:bg-amberbrand-400 transition-colors">
+          Show Full Menu
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- LOCATION, CONTACT & INSTAGRAM SHOWCASE -->
+  <section id="visit" class="py-14 sm:py-20 bg-wood-950/90 border-t border-amberbrand-500/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-amberbrand-400">Find Us &amp; Connect</span>
+        <h2 class="text-3xl sm:text-4xl font-serif font-bold text-white mt-1">Visit The Tea Factory</h2>
+        <p class="text-sm sm:text-base text-amber-100/75 mt-2">
+          Located right near IIT Gate Roorkee — drop in for hot Kulhad Chai, shakes, and freshly grilled snacks.
+        </p>
+      </div>
+
+      <!-- Location + Contact Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Left Cards (5 cols) -->
+        <div class="lg:col-span-5 flex flex-col gap-6">
+          <!-- Address Card -->
+          <div class="p-6 rounded-2xl bg-wood-800 border border-amberbrand-500/30 shadow-xl flex-1 flex flex-col justify-between">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-amberbrand-500/15 border border-amberbrand-500/30 flex items-center justify-center text-amberbrand-400 mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-white">Café Location</h3>
+              <p class="text-sm sm:text-base text-amber-100/90 mt-2 leading-relaxed">
+                1791 Civil Lines, Roorkee,<br />
+                Near IIT Gate, SDM Chowk Road,<br />
+                Uttarakhand 247667
+              </p>
+              <p class="text-xs text-amberbrand-300/90 mt-3 font-medium">
+                Open Daily • Favorite Hangout Spot Near IIT Roorkee
+              </p>
+            </div>
+
+            <div class="mt-6 flex flex-wrap gap-3">
+              <a href="https://www.google.com/maps/search/?api=1&query=1791+Civil+Lines+Roorkee+Near+IIT+Gate+SDM+Chowk+Road+Uttarakhand+247667" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-amberbrand-500 hover:bg-amberbrand-400 text-wood-950 font-bold text-sm transition-colors">
+                <span>Get Directions</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
+              <button type="button" onclick="copyAddress()" class="px-4 py-3 rounded-xl bg-wood-900 hover:bg-wood-700 text-amberbrand-300 border border-amberbrand-500/25 text-sm font-semibold transition-colors">
+                Copy Address
+              </button>
+            </div>
+          </div>
+
+          <!-- Contact Card -->
+          <div class="p-6 rounded-2xl bg-wood-800 border border-amberbrand-500/30 shadow-xl">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-amberbrand-400">Direct Contact &amp; Orders</span>
+                <h3 class="text-2xl font-extrabold text-white mt-1 tracking-tight">91934-89399</h3>
+                <a href="https://www.theteafactorygroup.com" target="_blank" rel="noopener noreferrer" class="inline-block text-xs sm:text-sm text-amberbrand-300 hover:underline mt-1">
+                  www.theteafactorygroup.com
+                </a>
+              </div>
+              <div class="w-11 h-11 rounded-xl bg-amberbrand-500/15 border border-amberbrand-500/30 flex items-center justify-center text-amberbrand-400 shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <a href="tel:+919193489399" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-amberbrand-500 hover:bg-amberbrand-400 text-wood-950 font-bold text-sm transition-colors">
+                <span>Call 91934-89399</span>
+              </a>
+              <a href="https://wa.me/919193489399?text=Hi%20TTF%20-%20The%20Tea%20Factory%20Roorkee!%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition-colors">
+                <span>WhatsApp Order</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Embedded Google Map (7 cols) -->
+        <div class="lg:col-span-7 rounded-2xl overflow-hidden border border-amberbrand-500/30 bg-wood-800 shadow-xl min-h-[340px] flex flex-col">
+          <div class="px-4 py-3 bg-wood-900 border-b border-amberbrand-500/20 flex items-center justify-between text-xs text-amber-100/80">
+            <span class="font-semibold text-amberbrand-400">📍 Civil Lines / Near IIT Gate, Roorkee</span>
+            <span>Uttarakhand 247667</span>
+          </div>
+          <iframe
+            title="TTF The Tea Factory Location Map - Civil Lines Roorkee"
+            class="w-full flex-1 min-h-[300px] border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=1791%20Civil%20Lines%20Roorkee%20Near%20IIT%20Gate%20SDM%20Chowk%20Road%20Uttarakhand%20247667&t=&z=15&ie=UTF8&iwloc=&output=embed">
+          </iframe>
+        </div>
+      </div>
+
+      <!-- INSTAGRAM SHOWCASE SECTION (@theteafactoryroorkee) -->
+      <div id="instagram" class="rounded-3xl bg-gradient-to-br from-wood-800 via-wood-850 to-wood-900 border border-amberbrand-500/30 p-6 sm:p-10 shadow-2xl">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 p-0.5 shrink-0 shadow-lg">
+              <div class="w-full h-full rounded-[14px] bg-wood-900 flex items-center justify-center">
+                <svg viewBox="0 0 300 300" class="w-11 h-11">
+                  <use href="#ttf-logo-mark"></use>
+                </svg>
+              </div>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-xl sm:text-2xl font-bold text-white">@theteafactoryroorkee</h3>
+                <span class="px-2.5 py-0.5 rounded-full bg-amberbrand-500/15 border border-amberbrand-500/30 text-amberbrand-400 text-xs font-semibold">Roorkee</span>
+              </div>
+              <p class="text-xs sm:text-sm text-amber-100/75 mt-1">
+                Tag us in your Kulhad Chai &amp; Tandoori Sandwich stories! #TheTeaFactory #RoorkeeCafe
+              </p>
+            </div>
+          </div>
+
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 via-pink-600 to-purple-600 hover:opacity-95 text-white font-bold text-sm shadow-lg transition-all active:scale-95 shrink-0">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+            <span>Follow on Instagram</span>
+          </a>
+        </div>
+
+        <!-- 4 Café Vibe Gallery Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="group relative aspect-square rounded-2xl overflow-hidden border border-amberbrand-500/25 bg-wood-950">
+            <img src="https://images.unsplash.com/photo-1561336313-0bd5e0b27ec8?auto=format&fit=crop&w=600&q=80" onerror="handleImgFallback(this, 'CHAI', 'Kulhad Masala Chai')" alt="Steaming Kulhad Masala Chai" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-90" />
+            <div class="absolute inset-0 bg-gradient-to-t from-wood-950/90 via-wood-950/20 to-transparent flex flex-col justify-end p-4">
+              <span class="text-xs font-bold text-amberbrand-400">☕ Chai Chronicles</span>
+              <p class="text-xs sm:text-sm text-white font-semibold mt-0.5">Hot Kulhad &amp; Indori Chai</p>
+            </div>
+          </a>
+
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="group relative aspect-square rounded-2xl overflow-hidden border border-amberbrand-500/25 bg-wood-950">
+            <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=600&q=80" onerror="handleImgFallback(this, 'SHAKE\'S', 'Belgian Chocolate Shake')" alt="Loaded Chocolate & Oreo Shakes" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-90" />
+            <div class="absolute inset-0 bg-gradient-to-t from-wood-950/90 via-wood-950/20 to-transparent flex flex-col justify-end p-4">
+              <span class="text-xs font-bold text-amberbrand-400">🥤 Shake Bar</span>
+              <p class="text-xs sm:text-sm text-white font-semibold mt-0.5">Belgian Choco &amp; Oreo Shakes</p>
+            </div>
+          </a>
+
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="group relative aspect-square rounded-2xl overflow-hidden border border-amberbrand-500/25 bg-wood-950">
+            <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=80" onerror="handleImgFallback(this, 'SANDWICH', 'Tandoori Paneer Sandwich')" alt="Tandoori Paneer Grilled Sandwich" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-90" />
+            <div class="absolute inset-0 bg-gradient-to-t from-wood-950/90 via-wood-950/20 to-transparent flex flex-col justify-end p-4">
+              <span class="text-xs font-bold text-amberbrand-400">🥪 Must Try</span>
+              <p class="text-xs sm:text-sm text-white font-semibold mt-0.5">Tandoori Paneer Sandwich</p>
+            </div>
+          </a>
+
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="group relative aspect-square rounded-2xl overflow-hidden border border-amberbrand-500/25 bg-wood-950">
+            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80" onerror="handleImgFallback(this, 'PIZZA', 'Kulhad & Tandoori Pizza')" alt="Cheesy Tandoori Paneer Pizza" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-90" />
+            <div class="absolute inset-0 bg-gradient-to-t from-wood-950/90 via-wood-950/20 to-transparent flex flex-col justify-end p-4">
+              <span class="text-xs font-bold text-amberbrand-400">🍕 Oven Fresh</span>
+              <p class="text-xs sm:text-sm text-white font-semibold mt-0.5">Kulhad &amp; Tandoori Pizza</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER WITH SUBTLE DIGICRAFT STUDIO CREDIT BADGE -->
+  <footer class="bg-wood-950 border-t border-amberbrand-500/20 pt-10 pb-28 sm:pb-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-amberbrand-500/15">
+        <div class="flex items-center gap-3.5">
+          <svg viewBox="0 0 300 300" class="w-12 h-12 shrink-0">
+            <use href="#ttf-logo-mark"></use>
+          </svg>
+          <div>
+            <p class="text-base font-extrabold text-white">TTF — The Tea Factory</p>
+            <p class="text-xs text-amber-100/70">1791 Civil Lines, Roorkee, Near IIT Gate • 91934-89399</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-5 text-xs font-semibold text-amber-100/75">
+          <a href="#menu" class="hover:text-amberbrand-400 transition-colors">Full Menu</a>
+          <a href="#visit" class="hover:text-amberbrand-400 transition-colors">Location &amp; Map</a>
+          <a href="https://www.theteafactorygroup.com" target="_blank" rel="noopener noreferrer" class="hover:text-amberbrand-400 transition-colors">www.theteafactorygroup.com</a>
+        </div>
+      </div>
+
+      <!-- Copyright & Refined DigiCraft Credit Badge with Direct Call/WhatsApp Links -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-xs text-amber-100/50 text-center sm:text-left">
+          © <span id="year"></span> TTF — The Tea Factory Roorkee. All rights reserved.
+        </p>
+
+        <div class="inline-flex flex-wrap items-center justify-center gap-2.5 px-3.5 py-2 rounded-full bg-slate-950/90 border border-slate-800 shadow-md">
+          <svg viewBox="0 0 100 100" class="w-5 h-5 shrink-0">
+            <use href="#digicraft-logo-mark"></use>
+          </svg>
+          <span class="text-[11px] font-display text-slate-300 tracking-tight">
+            Crafted by <strong class="text-white font-bold">DigiCraft</strong> <span class="text-slate-600 mx-1">•</span> <a href="tel:+919258890551" class="text-amberbrand-400 hover:underline font-semibold">+91 9258890551</a>
+          </span>
+          <a href="https://wa.me/919258890551?text=Hi%20DigiCraft!%20I%20saw%20the%20TTF%20Roorkee%20website." target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-full bg-emerald-600/20 hover:bg-emerald-600/35 border border-emerald-500/30 text-emerald-300 text-[10px] font-bold transition-colors">
+            WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SUBTLE CUSTOMER PUSH OPT-IN PILL (BOTTOM-LEFT) -->
+  <div id="push-optin-card" class="fixed bottom-5 left-4 sm:left-5 z-40 max-w-xs sm:max-w-sm rounded-2xl bg-wood-900/95 backdrop-blur-md border border-amberbrand-500/40 p-3 shadow-2xl flex items-center gap-2.5">
+    <span class="text-lg shrink-0" aria-hidden="true">☕</span>
+    <div class="min-w-0 flex-1">
+      <p class="text-xs font-bold text-white leading-tight">Get Daily Chai &amp; Snack Offers!</p>
+      <p class="text-[10px] text-amber-100/70 truncate">Fresh evening combos &amp; Roorkee deals</p>
+    </div>
+    <button id="allow-alerts-btn" type="button" onclick="requestCustomerPushAlerts()" class="shrink-0 px-2.5 py-1.5 rounded-xl bg-amberbrand-500 hover:bg-amberbrand-400 text-wood-950 font-extrabold text-[11px] transition-colors active:scale-95">
+      Allow Alerts
+    </button>
+    <button type="button" onclick="dismissPushOptIn()" aria-label="Dismiss" class="shrink-0 text-amber-100/50 hover:text-amber-100 text-xs px-1">
+      ✕
+    </button>
+  </div>
+
+  <!-- FLOATING TABLE ORDER BUTTON (Bottom Right) -->
+  <button id="floating-tray-btn" type="button" class="fixed bottom-5 right-4 sm:right-5 z-40 flex items-center gap-2.5 px-4 sm:px-5 py-3 sm:py-3.5 rounded-2xl bg-amberbrand-500 hover:bg-amberbrand-400 text-wood-950 font-extrabold shadow-2xl shadow-black/75 border-2 border-wood-950 transition-transform hover:scale-105 active:scale-95">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+    </svg>
+    <div class="text-left leading-tight">
+      <span class="block text-[10px] uppercase tracking-wider font-extrabold opacity-85">My Table Order</span>
+      <span id="floating-tray-summary" class="text-xs sm:text-sm font-black">0 Items • ₹0</span>
+    </div>
+  </button>
+
+  <!-- SLIDE-OUT TABLE ORDER / TRAY DRAWER -->
+  <div id="tray-drawer-backdrop" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex justify-end">
+    <div class="w-full max-w-md bg-wood-900 border-l border-amberbrand-500/30 h-full flex flex-col shadow-2xl">
+      <div class="p-5 bg-wood-950 border-b border-amberbrand-500/20 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <svg viewBox="0 0 300 300" class="w-10 h-10">
+            <use href="#ttf-logo-mark"></use>
+          </svg>
+          <div>
+            <h3 class="text-lg font-extrabold text-white">My Table Order</h3>
+            <p class="text-xs text-amberbrand-400">Prep time: 15–20 mins</p>
+          </div>
+        </div>
+        <button id="close-tray-btn" type="button" aria-label="Close Tray" class="p-2 rounded-xl bg-wood-800 hover:bg-wood-700 text-amber-200 font-bold">✕</button>
+      </div>
+
+      <!-- Optional Table Number / Name Input -->
+      <div class="px-5 py-3 bg-wood-850 border-b border-amberbrand-500/15 flex items-center gap-2">
+        <label for="table-note" class="text-xs font-bold text-amberbrand-300 shrink-0">Table / Name:</label>
+        <input id="table-note" type="text" placeholder="e.g. Table 4 or Rahul (Takeaway)" class="w-full px-3 py-1.5 rounded-lg bg-wood-950 border border-amberbrand-500/25 text-xs text-white placeholder-amber-100/40 focus:outline-none focus:border-amberbrand-400" />
+      </div>
+
+      <!-- Selected Items List -->
+      <div id="tray-items-list" class="flex-1 overflow-y-auto p-5 space-y-3">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Subtotal & WhatsApp Checkout -->
+      <div class="p-5 bg-wood-950 border-t border-amberbrand-500/25 space-y-3">
+        <div class="flex items-center justify-between text-base font-extrabold">
+          <span class="text-amber-100">Estimated Total</span>
+          <span id="tray-total-amount" class="text-2xl text-amberbrand-400">₹0</span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-2.5">
+          <button id="send-whatsapp-order-btn" type="button" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 disabled:pointer-events-none text-white font-extrabold text-sm flex items-center justify-center gap-2 transition-colors">
+            <span>Order on WhatsApp</span>
+          </button>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button id="copy-order-btn" type="button" class="py-2.5 px-3 rounded-xl bg-amberbrand-500 hover:bg-amberbrand-400 disabled:opacity-40 disabled:pointer-events-none text-wood-950 font-bold text-xs sm:text-sm transition-colors">
+              Copy Order Text
+            </button>
+            <a href="tel:+919193489399" class="py-2.5 px-3 rounded-xl bg-wood-800 hover:bg-wood-700 border border-amberbrand-500/30 text-amberbrand-300 font-bold text-xs sm:text-sm text-center transition-colors">
+              Call 91934-89399
+            </a>
+          </div>
+
+          <button id="clear-tray-btn" type="button" class="w-full py-1.5 text-xs text-amber-200/60 hover:text-red-400 font-medium">
+            Clear Tray
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DISH CLICK-TO-ZOOM LIGHTBOX PREVIEW MODAL -->
+  <div id="dish-preview-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeDishPreview()">
+    <div class="bg-wood-900 border-2 border-amberbrand-500/40 rounded-3xl max-w-md w-full overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+      <div class="relative h-64 w-full bg-wood-950">
+        <img id="preview-modal-img" src="" alt="" class="w-full h-full object-cover" />
+        <button type="button" onclick="closeDishPreview()" aria-label="Close Preview" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-wood-950/90 border border-amberbrand-500/40 text-amberbrand-400 hover:bg-amberbrand-500 hover:text-wood-950 font-bold flex items-center justify-center transition-colors">✕</button>
+        <span id="preview-modal-cat" class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-wood-950/90 border border-amberbrand-500/40 text-amberbrand-400 text-xs font-extrabold uppercase tracking-wider"></span>
+      </div>
+      <div class="p-6">
+        <div class="flex items-start justify-between gap-3">
+          <h3 id="preview-modal-title" class="text-xl sm:text-2xl font-serif font-bold text-white"></h3>
+          <span id="preview-modal-price" class="text-xl sm:text-2xl font-extrabold text-amberbrand-400 shrink-0"></span>
+        </div>
+        <p class="text-xs sm:text-sm text-amber-100/75 mt-2">
+          Freshly prepared to order at TTF — The Tea Factory, Roorkee (Est. 15–20 mins).
+        </p>
+        <div class="mt-5 flex items-center gap-3">
+          <button id="preview-modal-add-btn" type="button" class="flex-1 py-3 px-5 rounded-xl bg-amberbrand-500 hover:bg-amberbrand-400 text-wood-950 font-extrabold text-sm transition-colors active:scale-95">
+            + Add to Table Order
+          </button>
+          <button type="button" onclick="closeDishPreview()" class="py-3 px-4 rounded-xl bg-wood-800 hover:bg-wood-700 text-amber-100 font-semibold text-sm border border-amberbrand-500/20">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION BANNER -->
+  <div id="toast-banner" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 px-4 py-2.5 rounded-xl bg-wood-950 border border-amberbrand-400/80 text-amber-100 text-xs sm:text-sm font-semibold shadow-2xl">
+    Added to Table Order!
+  </div>
+
+  <!-- JAVASCRIPT MENU, DISH PHOTOS, ONESIGNAL OPT-IN & ORDER TRAY ENGINE -->
+  <script>
+    // Customer Push Notification Opt-In Trigger (No Admin UI)
+    function requestCustomerPushAlerts() {
+      const card = document.getElementById("push-optin-card");
+      try {
+        window.OneSignalDeferred = window.OneSignalDeferred || [];
+        window.OneSignalDeferred.push(async function(OneSignal) {
+          try {
+            if (OneSignal.Notifications && typeof OneSignal.Notifications.requestPermission === "function") {
+              await OneSignal.Notifications.requestPermission();
+            } else if (OneSignal.Slidedown && typeof OneSignal.Slidedown.promptPush === "function") {
+              await OneSignal.Slidedown.promptPush();
+            }
+          } catch (innerErr) {
+            // Safely handle browser permission decline
+          }
+          if (card) card.classList.add("hidden");
+          showToast("Daily Chai & Snack Alerts enabled!");
+        });
+      } catch (e) {
+        if (card) card.classList.add("hidden");
+      }
+    }
+
+    function dismissPushOptIn() {
+      const card = document.getElementById("push-optin-card");
+      if (card) card.classList.add("hidden");
+    }
+
+    // Curated food & beverage photography matched to every dish category
+    const PHOTO_POOL = {
+      chai_kulhad: "https://images.unsplash.com/photo-1561336313-0bd5e0b27ec8?auto=format&fit=crop&w=600&q=80",
+      chai_masala: "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=600&q=80",
+      chai_lemon: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=600&q=80",
+      chai_green: "https://images.unsplash.com/photo-1627435601361-ec25f5b1d0e5?auto=format&fit=crop&w=600&q=80",
+      chai_rose: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=600&q=80",
+
+      coffee_black: "https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=600&q=80",
+      coffee_hot: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80",
+      coffee_choco: "https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=600&q=80",
+
+      cold_coffee: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80",
+      cold_coffee_brownie: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=600&q=80",
+      ice_cream_scoop: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=600&q=80",
+
+      icetea_lemon: "https://images.unsplash.com/photo-1499638673689-79a0b5115d87?auto=format&fit=crop&w=600&q=80",
+      icetea_peach: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=80",
+      icetea_berry: "https://images.unsplash.com/photo-1595981267035-7b04ca84a82d?auto=format&fit=crop&w=600&q=80",
+
+      mocktail_lime: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80",
+      mocktail_blue: "https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=600&q=80",
+      mocktail_rose: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=600&q=80",
+      crush_slush: "https://images.unsplash.com/photo-1505252585461-04db1eb84625?auto=format&fit=crop&w=600&q=80",
+
+      shake_choco: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=600&q=80",
+      shake_oreo: "https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&w=600&q=80",
+      shake_strawberry: "https://images.unsplash.com/photo-1577805947697-89e18249d767?auto=format&fit=crop&w=600&q=80",
+      shake_mango: "https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?auto=format&fit=crop&w=600&q=80",
+      shake_berry: "https://images.unsplash.com/photo-1553530666-ba11a7da3888?auto=format&fit=crop&w=600&q=80",
+
+      maggi_classic: "https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?auto=format&fit=crop&w=600&q=80",
+      maggi_veggie: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=600&q=80",
+      maggi_cheese: "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=600&q=80",
+
+      burger_classic: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80",
+      burger_cheese: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80",
+      burger_special: "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=600&q=80",
+
+      sandwich_grilled: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=80",
+      sandwich_club: "https://images.unsplash.com/photo-1553909489-cd47e0907980?auto=format&fit=crop&w=600&q=80",
+      sandwich_choco: "https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=600&q=80",
+
+      pasta_white: "https://images.unsplash.com/photo-1645112411341-6c4fd023714a?auto=format&fit=crop&w=600&q=80",
+      pasta_red: "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=600&q=80",
+      pasta_tandoori: "https://images.unsplash.com/photo-1563379926898-05f4575a45d8?auto=format&fit=crop&w=600&q=80",
+
+      pizza_margherita: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=80",
+      pizza_loaded: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80",
+      pizza_paneer: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80",
+
+      bread_butter: "https://images.unsplash.com/photo-1525351484163-7529414342d8?auto=format&fit=crop&w=600&q=80",
+      bread_garlic: "https://images.unsplash.com/photo-1573140401552-3fab0b24306f?auto=format&fit=crop&w=600&q=80",
+
+      fries_salted: "https://images.unsplash.com/photo-1576107232684-1279f390859f?auto=format&fit=crop&w=600&q=80",
+      fries_cheesy: "https://images.unsplash.com/photo-1585109649139-366815a0d713?auto=format&fit=crop&w=600&q=80",
+
+      chaat_basket: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80",
+      chaat_tray: "https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=600&q=80",
+
+      addon_dip: "https://images.unsplash.com/photo-1472476443507-c7a5948772fc?auto=format&fit=crop&w=600&q=80",
+      addon_cheese: "https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?auto=format&fit=crop&w=600&q=80"
+    };
+
+    // ALL 17 CATEGORIES & EVERY SINGLE ITEM WITH EXACT SPECIFIED PRICES
+    const MENU_DATA = [
+      {
+        category: "CHAI",
+        label: "Chai",
+        badge: "House Specialty",
+        items: [
+          { name: "Indori Chai", price: 25, img: PHOTO_POOL.chai_kulhad },
+          { name: "Chocolate Chai", price: 25, img: PHOTO_POOL.chai_masala },
+          { name: "Adrak Chai", price: 25, img: PHOTO_POOL.chai_kulhad },
+          { name: "Elaichi Chai", price: 25, img: PHOTO_POOL.chai_masala },
+          { name: "Masala Chai", price: 25, img: PHOTO_POOL.chai_kulhad },
+          { name: "Paan Chai", price: 25, img: PHOTO_POOL.chai_rose },
+          { name: "Rose Chai", price: 25, img: PHOTO_POOL.chai_rose },
+          { name: "Coconut Chai", price: 25, img: PHOTO_POOL.chai_masala },
+          { name: "Kesar Chai", price: 30, img: PHOTO_POOL.chai_kulhad },
+          { name: "TTF Masala Lemon Tea", price: 30, img: PHOTO_POOL.chai_lemon },
+          { name: "TTF Lemon Tea", price: 30, img: PHOTO_POOL.chai_lemon },
+          { name: "Green Tea", price: 35, img: PHOTO_POOL.chai_green }
+        ]
+      },
+      {
+        category: "COFFEE",
+        label: "Coffee",
+        badge: "Hot Brews",
+        items: [
+          { name: "Black Coffee", price: 20, img: PHOTO_POOL.coffee_black },
+          { name: "Hot Coffee", price: 40, img: PHOTO_POOL.coffee_hot },
+          { name: "Hot Chocolate", price: 50, img: PHOTO_POOL.coffee_choco },
+          { name: "Chocolate Coffee", price: 50, img: PHOTO_POOL.coffee_choco }
+        ]
+      },
+      {
+        category: "COLD COFFEE",
+        label: "Cold Coffee",
+        badge: "Chilled & Creamy",
+        items: [
+          { name: "Plain Cold Coffee", price: 80, img: PHOTO_POOL.cold_coffee },
+          { name: "Chocolate Cold Coffee", price: 90, img: PHOTO_POOL.cold_coffee },
+          { name: "Cold Coffee with Brownie", price: 110, img: PHOTO_POOL.cold_coffee_brownie },
+          { name: "Choco Crunch Coffee", price: 120, img: PHOTO_POOL.cold_coffee_brownie },
+          { name: "Ice Cream Scoop", price: 20, img: PHOTO_POOL.ice_cream_scoop }
+        ]
+      },
+      {
+        category: "ICE TEA",
+        label: "Ice Tea",
+        badge: "Refreshing",
+        items: [
+          { name: "Lemon", price: 80, img: PHOTO_POOL.icetea_lemon },
+          { name: "Mango", price: 80, img: PHOTO_POOL.icetea_peach },
+          { name: "Strawberry", price: 80, img: PHOTO_POOL.icetea_berry },
+          { name: "Blueberry", price: 80, img: PHOTO_POOL.icetea_berry },
+          { name: "Peach", price: 80, img: PHOTO_POOL.icetea_peach }
+        ]
+      },
+      {
+        category: "MOCKTAIL",
+        label: "Mocktail",
+        badge: "Coolers",
+        items: [
+          { name: "Lime Soda / Water", price: 75, img: PHOTO_POOL.mocktail_lime },
+          { name: "Blue Angel", price: 80, img: PHOTO_POOL.mocktail_blue },
+          { name: "Aam Panna", price: 80, img: PHOTO_POOL.mocktail_lime },
+          { name: "Shahi Rose", price: 80, img: PHOTO_POOL.mocktail_rose },
+          { name: "Masala Lemonade", price: 80, img: PHOTO_POOL.mocktail_lime },
+          { name: "Virgin Mojito", price: 80, img: PHOTO_POOL.mocktail_lime },
+          { name: "Pink Queen Mojito", price: 80, img: PHOTO_POOL.mocktail_rose }
+        ]
+      },
+      {
+        category: "ICE CRUSHES",
+        label: "Ice Crushes",
+        badge: "Frosty",
+        items: [
+          { name: "Strawberry", price: 80, img: PHOTO_POOL.mocktail_rose },
+          { name: "Orange", price: 80, img: PHOTO_POOL.crush_slush },
+          { name: "Black Current", price: 80, img: PHOTO_POOL.icetea_berry },
+          { name: "Ice Blue", price: 80, img: PHOTO_POOL.mocktail_blue }
+        ]
+      },
+      {
+        category: "SHAKE'S",
+        label: "Shakes",
+        badge: "Thick & Rich",
+        items: [
+          { name: "American Iceblue", price: 120, img: PHOTO_POOL.mocktail_blue },
+          { name: "Rasmalai", price: 120, img: PHOTO_POOL.shake_mango },
+          { name: "Strawberry Shake", price: 120, img: PHOTO_POOL.shake_strawberry },
+          { name: "Blueberry Shake", price: 120, img: PHOTO_POOL.shake_berry },
+          { name: "Red Velvet Shake", price: 120, img: PHOTO_POOL.shake_strawberry },
+          { name: "Mango Shake", price: 120, img: PHOTO_POOL.shake_mango },
+          { name: "Rose Gulkand", price: 120, img: PHOTO_POOL.shake_strawberry },
+          { name: "Bubble Gum Shake", price: 120, img: PHOTO_POOL.shake_berry },
+          { name: "Kitkat Shake", price: 130, img: PHOTO_POOL.shake_choco },
+          { name: "Chocolate Shake", price: 130, img: PHOTO_POOL.shake_choco },
+          { name: "Belgian Chocolate Shake", price: 130, img: PHOTO_POOL.shake_choco },
+          { name: "Oreo Shake", price: 130, img: PHOTO_POOL.shake_oreo }
+        ]
+      },
+      {
+        category: "TTF MAGGI",
+        label: "TTF Maggi",
+        badge: "Hot Bowls",
+        items: [
+          { name: "Plain Maggi", price: 50, img: PHOTO_POOL.maggi_classic },
+          { name: "Schezwan Maggi", price: 60, img: PHOTO_POOL.maggi_veggie },
+          { name: "Vegetable Maggi", price: 60, img: PHOTO_POOL.maggi_veggie },
+          { name: "Cheese Corn Maggi", price: 80, img: PHOTO_POOL.maggi_cheese },
+          { name: "Tandoori Maggi", price: 80, img: PHOTO_POOL.maggi_veggie }
+        ]
+      },
+      {
+        category: "BURGER",
+        label: "Burger",
+        badge: "Loaded Buns",
+        items: [
+          { name: "Aaloo Tikki Burger", price: 55, img: PHOTO_POOL.burger_classic },
+          { name: "Veg Burger", price: 70, img: PHOTO_POOL.burger_classic },
+          { name: "Veg Cheese Burger", price: 80, img: PHOTO_POOL.burger_cheese },
+          { name: "Mexican Burger", price: 90, img: PHOTO_POOL.burger_special },
+          { name: "TTF Special Burger", price: 100, img: PHOTO_POOL.burger_special }
+        ]
+      },
+      {
+        category: "SANDWICH",
+        label: "Sandwich",
+        badge: "Grilled & Toasted",
+        items: [
+          { name: "Masala Sandwich", price: 70, img: PHOTO_POOL.sandwich_grilled },
+          { name: "Veggie Grilled", price: 80, img: PHOTO_POOL.sandwich_club },
+          { name: "Cheese Chutny", price: 80, img: PHOTO_POOL.sandwich_grilled },
+          { name: "Chocolate Sandwich", price: 90, img: PHOTO_POOL.sandwich_choco },
+          { name: "Corn Mayo", price: 90, img: PHOTO_POOL.sandwich_club },
+          { name: "Tandoori Paneer Sandwich", price: 100, img: PHOTO_POOL.sandwich_grilled }
+        ]
+      },
+      {
+        category: "PIZZA",
+        label: "Pizza",
+        badge: "Cheesy Crust",
+        items: [
+          { name: "Kulhad Pizza", price: 90, img: PHOTO_POOL.pizza_loaded },
+          { name: "Margherita Pizza", price: 120, img: PHOTO_POOL.pizza_margherita },
+          { name: "Spicy Onion Pizza", price: 130, img: PHOTO_POOL.pizza_loaded },
+          { name: "Veg Cheese Pizza", price: 150, img: PHOTO_POOL.pizza_loaded },
+          { name: "Golden Corn Pizza", price: 150, img: PHOTO_POOL.pizza_margherita },
+          { name: "Tandoori Paneer Pizza", price: 180, img: PHOTO_POOL.pizza_paneer },
+          { name: "Paprika Pizza", price: 190, img: PHOTO_POOL.pizza_paneer }
+        ]
+      },
+      {
+        category: "PASTA",
+        label: "Pasta",
+        badge: "Creamy & Saucy",
+        items: [
+          { name: "White Sauce Pasta", price: 130, img: PHOTO_POOL.pasta_white },
+          { name: "Tandoori Pasta", price: 140, img: PHOTO_POOL.pasta_tandoori },
+          { name: "Mexican Pasta", price: 140, img: PHOTO_POOL.pasta_tandoori },
+          { name: "Red Sauce Pasta", price: 150, img: PHOTO_POOL.pasta_red }
+        ]
+      },
+      {
+        category: "BREADS",
+        label: "Breads",
+        badge: "Quick Bites",
+        items: [
+          { name: "Bread Butter", price: 35, img: PHOTO_POOL.bread_butter },
+          { name: "Cheese Garlic Bread", price: 80, img: PHOTO_POOL.bread_garlic },
+          { name: "Cheese Chilli Toast", price: 85, img: PHOTO_POOL.bread_garlic }
+        ]
+      },
+      {
+        category: "FRENCH FRIES",
+        label: "French Fries",
+        badge: "Crispy Golden",
+        items: [
+          { name: "French Fries Salted", price: 80, img: PHOTO_POOL.fries_salted },
+          { name: "Peri Peri French Fries", price: 100, img: PHOTO_POOL.fries_salted },
+          { name: "Cheesy Fries", price: 120, img: PHOTO_POOL.fries_cheesy },
+          { name: "TTF Special Fries", price: 130, img: PHOTO_POOL.fries_cheesy }
+        ]
+      },
+      {
+        category: "BASKET CHAAT",
+        label: "Basket Chaat",
+        badge: "Chaat Corner",
+        items: [
+          { name: "Spicy Basket", price: 80, img: PHOTO_POOL.chaat_basket },
+          { name: "Dahi Basket", price: 80, img: PHOTO_POOL.chaat_basket },
+          { name: "Cheese Corn Basket Chaat", price: 90, img: PHOTO_POOL.chaat_basket }
+        ]
+      },
+      {
+        category: "TRAY CHAAT",
+        label: "Tray Chaat",
+        badge: "Chaat Corner",
+        items: [
+          { name: "Masala Tray Chaat", price: 80, img: PHOTO_POOL.chaat_tray },
+          { name: "Corn Tray Chaat", price: 90, img: PHOTO_POOL.chaat_tray },
+          { name: "Cheese Tray Chaat", price: 90, img: PHOTO_POOL.chaat_tray }
+        ]
+      },
+      {
+        category: "ADD-ONS",
+        label: "Add-Ons",
+        badge: "Extras",
+        items: [
+          { name: "Extra Dip", price: 20, img: PHOTO_POOL.addon_dip },
+          { name: "Extra Ice Cream", price: 20, img: PHOTO_POOL.ice_cream_scoop },
+          { name: "Extra Cheese", price: 30, img: PHOTO_POOL.addon_cheese }
+        ]
+      }
+    ];
+
+    // Automatic Inline SVG Illustrated Food Fallback so no image is ever broken
+    function buildSvgFallbackDataUri(category, itemName) {
+      const catEmojiMap = {
+        "CHAI": "☕",
+        "COFFEE": "☕",
+        "COLD COFFEE": "🧋",
+        "ICE TEA": "🍹",
+        "MOCKTAIL": "🍸",
+        "ICE CRUSHES": "🍧",
+        "SHAKE'S": "🥤",
+        "TTF MAGGI": "🍜",
+        "BURGER": "🍔",
+        "SANDWICH": "🥪",
+        "PASTA": "🍝",
+        "PIZZA": "🍕",
+        "BREADS": "🥖",
+        "FRENCH FRIES": "🍟",
+        "BASKET CHAAT": "🥗",
+        "TRAY CHAAT": "🍲",
+        "ADD-ONS": "🧀"
+      };
+      const icon = catEmojiMap[category] || "🍽️";
+      const safeTitle = (itemName || category).slice(0, 22);
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#3c291d"/>
+            <stop offset="100%" stop-color="#1e140e"/>
+          </linearGradient>
+        </defs>
+        <rect width="320" height="240" fill="url(#g)"/>
+        <circle cx="160" cy="96" r="46" fill="#f4c430" fill-opacity="0.16" stroke="#f4c430" stroke-width="2.5"/>
+        <text x="160" y="112" font-size="44" text-anchor="middle">${icon}</text>
+        <text x="160" y="172" font-family="Inter, sans-serif" font-weight="800" font-size="14" fill="#facc15" text-anchor="middle">${safeTitle}</text>
+        <text x="160" y="194" font-family="Inter, sans-serif" font-weight="600" font-size="11" fill="#fde68a" fill-opacity="0.75" text-anchor="middle">TTF • The Tea Factory</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function handleImgFallback(imgEl, category, itemName) {
+      imgEl.onerror = null;
+      imgEl.src = buildSvgFallbackDataUri(category, itemName);
+    }
+
+    function getItemImage(category, name) {
+      const catObj = MENU_DATA.find((c) => c.category === category);
+      if (catObj) {
+        const found = catObj.items.find((i) => i.name === name);
+        if (found && found.img) return found.img;
+      }
+      return PHOTO_POOL.chai_kulhad;
+    }
+
+    // Dish Quick-Preview Lightbox Controls
+    const previewModalEl = document.getElementById("dish-preview-modal");
+    const previewImgEl = document.getElementById("preview-modal-img");
+    const previewCatEl = document.getElementById("preview-modal-cat");
+    const previewTitleEl = document.getElementById("preview-modal-title");
+    const previewPriceEl = document.getElementById("preview-modal-price");
+    const previewAddBtnEl = document.getElementById("preview-modal-add-btn");
+
+    function openDishPreview(name, price, category, imgUrl) {
+      previewImgEl.onerror = () => handleImgFallback(previewImgEl, category, name);
+      previewImgEl.src = imgUrl;
+      previewImgEl.alt = name;
+      previewCatEl.textContent = category;
+      previewTitleEl.textContent = name;
+      previewPriceEl.textContent = `₹${price}`;
+      previewAddBtnEl.onclick = () => {
+        addToCart(name, price, category);
+        closeDishPreview();
+      };
+      previewModalEl.classList.remove("hidden");
+    }
+
+    function closeDishPreview() {
+      previewModalEl.classList.add("hidden");
+    }
+
+    // State
+    let selectedCategory = "ALL";
+    let searchQuery = "";
+    let cart = {};
+
+    // DOM References
+    const categoryTabsEl = document.getElementById("category-tabs");
+    const menuContainerEl = document.getElementById("menu-container");
+    const noResultsBoxEl = document.getElementById("no-results-box");
+    const searchInputEl = document.getElementById("menu-search");
+    const clearSearchBtnEl = document.getElementById("clear-search-btn");
+    const resetFiltersBtnEl = document.getElementById("reset-filters-btn");
+
+    const headerTrayCountEl = document.getElementById("header-tray-count");
+    const floatingTraySummaryEl = document.getElementById("floating-tray-summary");
+    const trayBackdropEl = document.getElementById("tray-drawer-backdrop");
+    const trayItemsListEl = document.getElementById("tray-items-list");
+    const trayTotalAmountEl = document.getElementById("tray-total-amount");
+    const sendWhatsappBtnEl = document.getElementById("send-whatsapp-order-btn");
+    const copyOrderBtnEl = document.getElementById("copy-order-btn");
+    const toastBannerEl = document.getElementById("toast-banner");
+
+    let toastTimeout = null;
+    function showToast(message) {
+      toastBannerEl.textContent = message;
+      toastBannerEl.classList.remove("opacity-0", "translate-y-2");
+      toastBannerEl.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toastBannerEl.classList.remove("opacity-100", "translate-y-0");
+        toastBannerEl.classList.add("opacity-0", "translate-y-2");
+      }, 2200);
+    }
+
+    // Render Category Filter Pills
+    function renderCategoryTabs() {
+      const tabs = [
+        { key: "ALL", label: "All Menu (17)" },
+        ...MENU_DATA.map((c) => ({ key: c.category, label: c.label }))
+      ];
+
+      categoryTabsEl.innerHTML = tabs
+        .map((tab) => {
+          const isActive = selectedCategory === tab.key;
+          return `
+            <button
+              type="button"
+              data-category="${tab.key}"
+              class="category-pill shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                isActive
+                  ? "bg-amberbrand-500 text-wood-950 shadow-md shadow-amberbrand-500/20"
+                  : "bg-wood-800/90 text-amber-100/85 hover:bg-wood-700 border border-amberbrand-500/20"
+              }"
+            >
+              ${tab.label}
+            </button>
+          `;
+        })
+        .join("");
+
+      document.querySelectorAll(".category-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedCategory = btn.getAttribute("data-category");
+          renderCategoryTabs();
+          renderMenu();
+        });
+      });
+    }
+
+    // Render All Menu Categories & Items with Dish Pictures & Exact Prices
+    function renderMenu() {
+      const query = searchQuery.trim().toLowerCase();
+      let totalMatchedItems = 0;
+
+      const htmlBlocks = MENU_DATA
+        .filter((group) => selectedCategory === "ALL" || group.category === selectedCategory)
+        .map((group) => {
+          const filteredItems = group.items.filter(
+            (item) =>
+              item.name.toLowerCase().includes(query) ||
+              group.category.toLowerCase().includes(query) ||
+              group.label.toLowerCase().includes(query)
+          );
+
+          if (filteredItems.length === 0) return "";
+          totalMatchedItems += filteredItems.length;
+
+          const itemsHtml = filteredItems
+            .map((item) => {
+              const key = `${group.category}::${item.name}`;
+              const qty = cart[key] ? cart[key].qty : 0;
+              const safeName = item.name.replace(/'/g, "\\'");
+              const safeCat = group.category.replace(/'/g, "\\'");
+              const safeKey = key.replace(/'/g, "\\'");
+              const safeImg = item.img.replace(/'/g, "\\'");
+
+              return `
+                <div class="group rounded-2xl bg-wood-800/95 border border-amberbrand-500/20 hover:border-amberbrand-400/70 transition-all overflow-hidden flex items-stretch shadow-md">
+                  <!-- Dish Picture Thumbnail (Click to Zoom) -->
+                  <div
+                    class="relative w-28 sm:w-32 shrink-0 bg-wood-950 overflow-hidden cursor-pointer"
+                    onclick="openDishPreview('${safeName}', ${item.price}, '${safeCat}', '${safeImg}')"
+                    title="Click to preview ${item.name}"
+                  >
+                    <img
+                      src="${item.img}"
+                      alt="${item.name}"
+                      loading="lazy"
+                      onerror="handleImgFallback(this, '${safeCat}', '${safeName}')"
+                      class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    />
+                    <span class="absolute bottom-1.5 right-1.5 w-6 h-6 rounded-full bg-wood-950/85 border border-amberbrand-500/40 text-amberbrand-300 text-[10px] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                      🔍
+                    </span>
+                  </div>
+
+                  <!-- Dish Name, Tag, Exact Price & Add / Stepper Button -->
+                  <div class="flex-1 p-3.5 flex flex-col justify-between min-w-0">
+                    <div class="min-w-0">
+                      <span class="block text-[10px] uppercase tracking-wider font-bold text-amberbrand-400/80 mb-0.5">${group.label}</span>
+                      <h3 class="text-sm sm:text-base font-bold text-white leading-snug line-clamp-2">${item.name}</h3>
+                    </div>
+
+                    <div class="mt-2.5 flex items-center justify-between gap-2">
+                      <span class="text-base sm:text-lg font-extrabold text-amberbrand-400">₹${item.price}</span>
+
+                      <div class="shrink-0">
+                        ${
+                          qty === 0
+                            ? `<button
+                                type="button"
+                                onclick="addToCart('${safeName}', ${item.price}, '${safeCat}')"
+                                class="px-3 py-1.5 rounded-xl bg-wood-950 hover:bg-amberbrand-500 text-amberbrand-400 hover:text-wood-950 border border-amberbrand-500/40 font-bold text-xs transition-colors active:scale-95"
+                              >
+                                + Add
+                              </button>`
+                            : `<div class="inline-flex items-center rounded-xl bg-amberbrand-500 text-wood-950 font-extrabold overflow-hidden shadow">
+                                <button type="button" onclick="updateQty('${safeKey}', -1)" class="px-2.5 py-1 hover:bg-amberbrand-400 text-sm">−</button>
+                                <span class="px-2 text-xs">${qty}</span>
+                                <button type="button" onclick="updateQty('${safeKey}', 1)" class="px-2.5 py-1 hover:bg-amberbrand-400 text-sm">+</button>
+                              </div>`
+                        }
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              `;
+            })
+            .join("");
+
+          return `
+            <section class="rounded-3xl bg-wood-900/70 border border-amberbrand-500/20 p-4 sm:p-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-4 border-b border-amberbrand-500/20">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-2 h-6 rounded-full bg-amberbrand-500"></span>
+                  <h2 class="text-lg sm:text-2xl font-serif font-bold text-amberbrand-400 tracking-wide">${group.category}</h2>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-wood-800 border border-amberbrand-500/20 text-[11px] font-semibold text-amber-100/80">
+                  ${group.badge} • ${filteredItems.length} ${filteredItems.length === 1 ? "item" : "items"}
+                </span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5 sm:gap-4">
+                ${itemsHtml}
+              </div>
+            </section>
+          `;
+        })
+        .join("");
+
+      if (totalMatchedItems === 0) {
+        menuContainerEl.innerHTML = "";
+        noResultsBoxEl.classList.remove("hidden");
+      } else {
+        noResultsBoxEl.classList.add("hidden");
+        menuContainerEl.innerHTML = htmlBlocks;
+      }
+    }
+
+    // Table Order Tray Functions
+    function addToCart(name, price, category) {
+      const key = `${category}::${name}`;
+      if (cart[key]) {
+        cart[key].qty += 1;
+      } else {
+        cart[key] = { name, price, category, img: getItemImage(category, name), qty: 1 };
+      }
+      updateCartUI();
+      renderMenu();
+      showToast(`Added ${name} (₹${price}) to Table Order`);
+    }
+
+    function updateQty(key, delta) {
+      if (!cart[key]) return;
+      cart[key].qty += delta;
+      if (cart[key].qty <= 0) {
+        delete cart[key];
+      }
+      updateCartUI();
+      renderMenu();
+    }
+
+    function updateCartUI() {
+      const entries = Object.entries(cart);
+      let totalQty = 0;
+      let totalPrice = 0;
+
+      entries.forEach(([, item]) => {
+        totalQty += item.qty;
+        totalPrice += item.price * item.qty;
+      });
+
+      headerTrayCountEl.textContent = totalQty;
+      floatingTraySummaryEl.textContent = `${totalQty} ${totalQty === 1 ? "Item" : "Items"} • ₹${totalPrice}`;
+      trayTotalAmountEl.textContent = `₹${totalPrice}`;
+
+      const hasItems = entries.length > 0;
+      sendWhatsappBtnEl.disabled = !hasItems;
+      copyOrderBtnEl.disabled = !hasItems;
+
+      if (!hasItems) {
+        trayItemsListEl.innerHTML = `
+          <div class="text-center py-12 px-4">
+            <div class="w-14 h-14 rounded-2xl bg-wood-800 border border-amberbrand-500/20 flex items-center justify-center mx-auto text-amberbrand-400 mb-3">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+              </svg>
+            </div>
+            <p class="text-base font-bold text-white">Your table order is empty</p>
+            <p class="text-xs text-amber-100/65 mt-1">Tap "+ Add" on any chai, snack, shake, or pizza from the menu.</p>
+          </div>
+        `;
+        return;
+      }
+
+      trayItemsListEl.innerHTML = entries
+        .map(([key, item]) => {
+          const safeCat = item.category.replace(/'/g, "\\'");
+          const safeName = item.name.replace(/'/g, "\\'");
+          return `
+            <div class="p-3 rounded-2xl bg-wood-800 border border-amberbrand-500/20 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <img
+                  src="${item.img}"
+                  alt="${item.name}"
+                  onerror="handleImgFallback(this, '${safeCat}', '${safeName}')"
+                  class="w-14 h-14 rounded-xl object-cover bg-wood-950 border border-amberbrand-500/25 shrink-0"
+                />
+                <div class="min-w-0">
+                  <span class="block text-[10px] font-bold uppercase tracking-wider text-amberbrand-400">${item.category}</span>
+                  <p class="text-sm font-bold text-white truncate">${item.name}</p>
+                  <p class="text-xs text-amber-100/75 mt-0.5">₹${item.price} × ${item.qty} = <strong class="text-amberbrand-300">₹${item.price * item.qty}</strong></p>
+                </div>
+              </div>
+              <div class="inline-flex items-center rounded-xl bg-wood-950 border border-amberbrand-500/30 text-amberbrand-400 font-bold overflow-hidden shrink-0">
+                <button type="button" onclick="updateQty('${key.replace(/'/g, "\\'")}', -1)" class="px-2.5 py-1.5 hover:bg-wood-800">−</button>
+                <span class="px-2.5 text-xs text-white">${item.qty}</span>
+                <button type="button" onclick="updateQty('${key.replace(/'/g, "\\'")}', 1)" class="px-2.5 py-1.5 hover:bg-wood-800">+</button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function buildFormattedOrderText() {
+      const entries = Object.values(cart);
+      const tableNote = document.getElementById("table-note").value.trim();
+      let total = 0;
+      const lines = ["*TTF - The Tea Factory (Roorkee) Order*"];
+      if (tableNote) {
+        lines.push(`Table / Customer: ${tableNote}`);
+      }
+      lines.push("----------------------------");
+      entries.forEach((item, idx) => {
+        const sub = item.price * item.qty;
+        total += sub;
+        lines.push(`${idx + 1}. ${item.name} (${item.category}) x${item.qty} = ₹${sub}`);
+      });
+      lines.push("----------------------------");
+      lines.push(`*Total Estimate: ₹${total}*`);
+      lines.push("_(Note: Every order takes 15–20 mins)_");
+      return lines.join("\n");
+    }
+
+    // Search & Reset Event Listeners
+    searchInputEl.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtnEl.classList.toggle("hidden", searchQuery.length === 0);
+      renderMenu();
+    });
+
+    clearSearchBtnEl.addEventListener("click", () => {
+      searchQuery = "";
+      searchInputEl.value = "";
+      clearSearchBtnEl.classList.add("hidden");
+      renderMenu();
+    });
+
+    resetFiltersBtnEl.addEventListener("click", () => {
+      selectedCategory = "ALL";
+      searchQuery = "";
+      searchInputEl.value = "";
+      clearSearchBtnEl.classList.add("hidden");
+      renderCategoryTabs();
+      renderMenu();
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+    const mobileNavPanel = document.getElementById("mobile-nav-panel");
+    mobileMenuBtn.addEventListener("click", () => {
+      mobileNavPanel.classList.toggle("hidden");
+    });
+    document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+      link.addEventListener("click", () => mobileNavPanel.classList.add("hidden"));
+    });
+
+    // Drawer Open / Close
+    function openTray() {
+      trayBackdropEl.classList.remove("hidden");
+      document.body.classList.add("overflow-hidden");
+    }
+
+    function closeTray() {
+      trayBackdropEl.classList.add("hidden");
+      document.body.classList.remove("overflow-hidden");
+    }
+
+    document.getElementById("open-tray-btn-header").addEventListener("click", openTray);
+    document.getElementById("floating-tray-btn").addEventListener("click", openTray);
+    document.getElementById("close-tray-btn").addEventListener("click", closeTray);
+    trayBackdropEl.addEventListener("click", (e) => {
+      if (e.target === trayBackdropEl) closeTray();
+    });
+
+    // Clear Tray
+    document.getElementById("clear-tray-btn").addEventListener("click", () => {
+      cart = {};
+      updateCartUI();
+      renderMenu();
+      showToast("Table Order cleared");
+    });
+
+    // Send Order on WhatsApp (+91 9193489399)
+    sendWhatsappBtnEl.addEventListener("click", () => {
+      if (Object.keys(cart).length === 0) return;
+      const text = encodeURIComponent(buildFormattedOrderText());
+      window.open(`https://wa.me/919193489399?text=${text}`, "_blank", "noopener,noreferrer");
+    });
+
+    // Copy Order Text
+    copyOrderBtnEl.addEventListener("click", () => {
+      if (Object.keys(cart).length === 0) return;
+      const text = buildFormattedOrderText();
+      copyTextFallback(text, "Order summary copied to clipboard!");
+    });
+
+    function copyAddress() {
+      const address = "1791 Civil Lines, Roorkee, Near IIT Gate, SDM Chowk Road, Uttarakhand 247667";
+      copyTextFallback(address, "Café address copied!");
+    }
+
+    function copyTextFallback(text, successMsg) {
+      try {
+        const tempArea = document.createElement("textarea");
+        tempArea.value = text;
+        tempArea.style.position = "fixed";
+        tempArea.style.opacity = "0";
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempArea);
+        showToast(successMsg);
+      } catch (err) {
+        showToast("Unable to copy automatically.");
+      }
+    }
+
+    // Initialize Page
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderCategoryTabs();
+    renderMenu();
+    updateCartUI();
+  </script>
+</body>
+</html>
